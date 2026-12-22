@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-burgundy: #650f29;
+  --color-burgundy-light: #7c1836;
+  --color-wine: #380816;
+  --color-gold: #b78a46;
+  --color-gold-soft: #d5b278;
+  --color-ivory: #fff9f0;
+  --color-beige: #f3e8d7;
+  --color-beige-deep: #e6d5bd;
+  --color-charcoal: #241e1b;
+  --color-muted: #5c514a;
+  --background: #fff9f0;
+  --foreground: #241e1b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-burgundy: var(--color-burgundy);
+  --color-wine: var(--color-wine);
+  --color-gold: var(--color-gold);
+  --color-ivory: var(--color-ivory);
+  --color-beige: var(--color-beige);
+  --color-charcoal: var(--color-charcoal);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-manrope), var(--font-noto-devanagari), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle luxury zari border and textile motifs */
+.zari-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(183, 138, 70, 0.45) 20%,
+    rgba(183, 138, 70, 0.9) 50%,
+    rgba(183, 138, 70, 0.45) 80%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+.zari-pattern-band {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(183, 138, 70, 0.12) 1.25px, transparent 1.25px),
+    radial-gradient(circle at 28px 28px, rgba(101, 15, 41, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.textile-weave-bg {
+  background-color: var(--color-beige);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(183, 138, 70, 0.04) 0px,
+      rgba(183, 138, 70, 0.04) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(101, 15, 41, 0.03) 0px,
+      rgba(101, 15, 41, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* Clean custom scrollbars for horizontal rails and drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus outline aligned with brand gold */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
